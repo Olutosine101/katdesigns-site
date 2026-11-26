@@ -91,10 +91,14 @@ html:not(.done) body{overflow:hidden}
 
 @media (max-width:760px){
   .nav .links a.hide-s{display:none}
-  .chap{left:20px;right:20px;width:auto;top:auto;bottom:64px;transform:none}
-  .chap h1,.chap h2{font-size:clamp(30px,8vw,40px)}
-  .chap p{font-size:15px}
-  .rail button span{display:none}
+  .chap{left:20px;right:20px;width:auto;top:auto;bottom:max(24px,env(safe-area-inset-bottom));transform:none}
+  .chap::before{content:'';position:absolute;z-index:-1;left:-20px;right:-20px;top:-48px;bottom:calc(-1 * max(24px,env(safe-area-inset-bottom)));background:linear-gradient(to top,rgba(14,10,7,.94) 0%,rgba(14,10,7,.82) 55%,rgba(14,10,7,0) 100%);pointer-events:none}
+  .chap .kicker,.chap .eyebrow{margin-bottom:8px}
+  .chap h1,.chap h2{font-size:clamp(30px,8.4vw,40px);margin-bottom:12px}
+  .chap p{font-size:15px;margin-bottom:18px}
+  .chap .row{gap:10px}
+  .chap .row .btn{flex:1 1 100%}
+  .rail,.hint{display:none!important}
   .note{display:none}
 }
 
@@ -993,7 +997,7 @@ function frame() {
   const s = sample(p);
   // phones: pull the camera back so the bag fits a tall screen
   const aspect = innerWidth / innerHeight;
-  const back = aspect < 1 ? 1 + (1 - aspect) * 0.9 : 1;
+  const back = aspect < 1 ? 1 + (1 - aspect) * 1.35 : 1;
   const desiredCam = s.tgt.clone().add(s.cam.clone().sub(s.tgt).multiplyScalar(back));
   if (!reduce) desiredCam.add(V(pointer.x * 0.08, -pointer.y * 0.05, 0));
   const desiredTgt = s.tgt.clone();
@@ -1002,7 +1006,9 @@ function frame() {
   curCam.lerp(desiredCam, k); curTgt.lerp(desiredTgt, k); curRot += (s.rot - curRot) * k;
   curSh += (s.sh - curSh) * k;
   const shift = aspect > 1 ? curSh : 0;
-  camera.setViewOffset(innerWidth, innerHeight, -shift * innerWidth, 0, innerWidth, innerHeight);
+  // phones: lift the bag into the top half so the copy below has clear space
+  const lift = aspect < 1 ? Math.min(0.24, (1 - aspect) * 0.42) * innerHeight : 0;
+  camera.setViewOffset(innerWidth, innerHeight, -shift * innerWidth, lift, innerWidth, innerHeight);
   camera.position.copy(curCam); camera.lookAt(curTgt);
   const idle = reduce ? 0 : Math.sin(clock.elapsedTime * 0.5) * 0.06 * (p < 0.1 || p > 0.86 ? 1 : 0.2);
   bag.rotation.y = curRot + idle;
