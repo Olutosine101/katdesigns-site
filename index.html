@@ -3607,18 +3607,27 @@ frame();
 </script>
 <script>addEventListener('keydown',e=>{if(e.key==='Tab'||e.key==='Enter'||e.key===' '||e.key.startsWith('Arrow'))document.documentElement.classList.add('kb')},true);addEventListener('pointerdown',()=>document.documentElement.classList.remove('kb'),true);</script>
 <script>
-/* studio clips: load when near the screen, play while visible; if the browser refuses autoplay, start on the first tap */
+/* studio clips: load when they are about to be seen, play while visible; if the browser refuses autoplay, start on the first tap */
 (() => {
   const vids = [...document.querySelectorAll('video[data-src]')];
   const blocked = new Set();
   const tryPlay = v => { v.muted = true; v.defaultMuted = true; const p = v.play(); if (p) p.then(() => blocked.delete(v)).catch(() => blocked.add(v)); };
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    const v = e.target;
-    if (e.isIntersecting) { if (!v.src) { v.src = v.dataset.src; v.preload = 'auto'; } tryPlay(v); }
+  const shown = v => {
+    const r = v.getBoundingClientRect();
+    if (!r.width || r.bottom < -300 || r.top > innerHeight + 300) return false;
+    const layer = v.closest('.chap');               // hero chapters are fixed layers that fade in
+    return !layer || +getComputedStyle(layer).opacity > 0.02;
+  };
+  let queued = false;
+  const check = () => { queued = false; vids.forEach(v => {
+    if (shown(v)) { if (!v.src) { v.src = v.dataset.src; v.preload = 'auto'; } if (v.paused && !blocked.has(v)) tryPlay(v); }
     else if (!v.paused) v.pause();
-  }), { rootMargin: '300px 0px' });
-  vids.forEach(v => { v.setAttribute('muted', ''); io.observe(v); });
-  const kick = () => blocked.forEach(tryPlay);
+  }); };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
+  vids.forEach(v => v.setAttribute('muted', ''));
+  addEventListener('scroll', queue, { passive: true }); addEventListener('resize', queue);
+  setInterval(queue, 700); queue();                 // also catches fades that finish after scrolling stops
+  const kick = () => blocked.forEach(v => { if (shown(v)) tryPlay(v); });
   ['pointerdown', 'touchend', 'keydown', 'click'].forEach(t => addEventListener(t, kick, { passive: true }));
 })();
 </script>
