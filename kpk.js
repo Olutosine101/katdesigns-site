@@ -1,8 +1,13 @@
 // Decode bag.kpk (see pack_model.py) back to a standard GLB ArrayBuffer.
-export async function loadKpk(url) {
+export async function loadKpk(url, onProgress) {
   const res = await fetch(url);
   if (!res.ok) throw new Error('model ' + res.status);
-  const ds = res.body.pipeThrough(new DecompressionStream('gzip'));
+  const total = +res.headers.get('content-length') || 7.1e6;
+  let got = 0;
+  const counted = res.body.pipeThrough(new TransformStream({
+    transform(chunk, ctl) { got += chunk.byteLength; if (onProgress) onProgress(Math.min(1, got / total)); ctl.enqueue(chunk); }
+  }));
+  const ds = counted.pipeThrough(new DecompressionStream('gzip'));
   const buf = new Uint8Array(await new Response(ds).arrayBuffer());
   return decodeKpk(buf);
 }
