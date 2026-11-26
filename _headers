@@ -2,7 +2,7 @@
   Cache-Control: public, max-age=2592000
 /*.mp4
   Cache-Control: public, max-age=2592000
-/bag.kpk
+/bag-v2.kpk
   Cache-Control: public, max-age=2592000
   Content-Type: application/octet-stream
 /kpk.js

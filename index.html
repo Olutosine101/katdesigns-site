@@ -23,7 +23,7 @@
 <link rel="icon" href="favicon.ico" sizes="32x32"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="site.webmanifest"><meta name="theme-color" content="#140e0a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" href="bag.kpk" as="fetch" type="application/octet-stream" crossorigin>
+<link rel="preload" href="bag-v2.kpk" as="fetch" type="application/octet-stream" crossorigin>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
 </script>
@@ -644,12 +644,12 @@ body.cv-open{overflow:hidden}
       <p class="eyebrow">The maker</p>
       <h2 class="big">Made by one pair of hands, for yours.</h2>
       <div class="story">
-        <p class="lede">KAT Designs began in 2021 at a small table in Lagos: one hide, one needle, and a bag Keren wanted but couldn't find anywhere.</p>
-        <p>She taught herself to cut, stitch and finish by hand, one piece at a time, until friends started asking for their own. Each one was made for a single person, with their colours and their name.</p>
-        <p>Her work is shaped by the places she travels, the colours of nature and her love of art. Every painting on a KAT piece is her own, and every bag still leaves the studio finished by hand.</p>
+        <p class="lede">Creativity has always been at the core of who I am. From childhood art classes in primary and secondary school to taking a short course in metalsmithing after my university degree, I spent years searching for a medium that matched both my artistic eye and my love for working with my hands. While metalsmithing proved too capital-intensive to pursue, the need to create never left.</p>
+        <p>In the quiet aftermath of COVID, I found myself navigating a deep emotional void&mdash;searching for a way to pour my heart out while channeling my energy into something meaningful. That search led me to leathercraft.</p>
+        <p>Armed with a few basic tools from eBay, plain sheets of leather, and endless hours of YouTube tutorials, I taught myself the craft through stubborn trial and error. Drawing inspiration from nature, history, visual art, and travel, I discovered a form of self-expression unlike anything I had ever experienced&mdash;one that demanded relentless hard work, yet gave me the freedom to turn raw, flat hides into structured pieces filled with quiet elegance and soul.</p>
+        <p>What began as a healing outlet has grown into a lifelong devotion. Every cut, every stitch, every late night of trial and error has led me here&mdash;and I am truly grateful to share this journey, and these pieces, with you.</p>
       </div>
       <p class="sig">Keren Alakija-Alade<span>Founder and Creative Director</span></p>
-      <p class="ph">Placeholder story: Keren's own words will replace this.</p>
     </div>
   </section>
 
@@ -1066,7 +1066,7 @@ say('');
 const BAG = window.KAT_BAG || (window.KAT_BAG = { p: 0, ready: false });
 const bagReady = () => { if (!BAG.ready) requestAnimationFrame(() => requestAnimationFrame(() => { BAG.ready = true; BAG.tReady = performance.now(); })); };
 const getModel = ('DecompressionStream' in window)
-  ? import('./kpk.js').then(k => k.loadKpk('bag.kpk', f => { BAG.p = f * 0.95; })).catch(() => null)
+  ? import('./kpk.js').then(k => k.loadKpk('bag-v2.kpk', f => { BAG.p = f * 0.95; })).catch(() => null)
   : Promise.resolve(null);
 getModel.then(buf => buf || import('./bag-model.js').then(m => Uint8Array.from(atob(m.default), c => c.charCodeAt(0)).buffer)).then(buf => {
   new GLTFLoader().parse(buf, './', gltf => {
