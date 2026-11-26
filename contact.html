@@ -60,7 +60,7 @@
     <form class="form" id="inq" action="https://formsubmit.co/katdesigns.hello@gmail.com" method="POST" enctype="multipart/form-data" novalidate>
       <input type="hidden" name="_subject" value="New inquiry from the KAT Designs website">
       <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_next" value="https://katdesigns.com.ng/contact.html?sent=1#inq">
+      <input type="hidden" name="_next" id="f-next" value="https://katdesigns.com.ng/contact.html?sent=1#inq">
       <input type="hidden" name="_autoresponse" value="Thank you for contacting KAT Designs. We've received your inquiry and will be in touch soon. You can also reach us on WhatsApp: +234 809 465 6440.">
       <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="field"><label for="f-name">Name <b>*</b></label><input id="f-name" name="name" autocomplete="name" required></div>
@@ -144,6 +144,7 @@ const COUNTRIES = 'NG,234,Nigeria;AF,93,Afghanistan;AL,355,Albania;DZ,213,Algeri
 (() => {
   const q = new URLSearchParams(location.search), f = document.getElementById('inq');
   const type = q.get('type'), piece = q.get('piece') || q.get('collection');
+  { const nx = document.getElementById('f-next'); if (nx && /^https?:$/.test(location.protocol)) nx.value = location.origin + location.pathname + '?sent=1#inq'; }
   if (q.get('sent')) { const ok = document.getElementById('sentOk'); if (ok) { ok.hidden = false; ok.scrollIntoView({ block: 'center' }); } }
   if (type) [...f.inquiry_type.options].forEach(o => { if (o.text === type) o.selected = true; });
   if (piece) {
