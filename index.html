@@ -311,6 +311,7 @@ html:not(.done) body{overflow:hidden}
 .cv-back{all:unset;cursor:pointer;color:var(--cream);font-size:15px;display:inline-flex;gap:10px;align-items:center;padding:10px 0}
 .cv-back:hover span{transform:translateX(-4px)}.cv-back span{transition:transform .3s}
 .cv-back:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+html:not(.kb) .cv-back:focus-visible{outline:none}
 .cv-head{max-width:1100px;padding:clamp(40px,6vw,110px) 0 clamp(40px,5vw,80px)}
 .cv-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.4vw,26px)}
 /* house style for every product image: isolated on one plain, softly lit backdrop */
@@ -3562,7 +3563,7 @@ function openCol(key, push = true) {
   if (cv.hidden) { cvReturn = scrollY; cv.hidden = false; requestAnimationFrame(() => cv.classList.add('open')); document.body.classList.add('cv-open'); }
   cv.scrollTop = 0;
   if (push) history.pushState({ col: key }, '', '#c/' + key);
-  document.getElementById('cvBack').focus({ preventScroll: true });
+  document.getElementById('cvBack').focus({ preventScroll: true, focusVisible: document.documentElement.classList.contains('kb') });
 }
 function closeCol(push = true) {
   if (cv.hidden) return;
@@ -3597,5 +3598,6 @@ frame();
   addEventListener('resize', () => { if (innerWidth > 860) set(false); });
 })();
 </script>
+<script>addEventListener('keydown',e=>{if(e.key==='Tab'||e.key==='Enter'||e.key===' '||e.key.startsWith('Arrow'))document.documentElement.classList.add('kb')},true);addEventListener('pointerdown',()=>document.documentElement.classList.remove('kb'),true);</script>
 </body>
 </html>
